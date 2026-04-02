@@ -1,0 +1,63 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:AntonioArgos.ViewModels"
+    x:Class="AntonioArgos.Views.SolarPage">
+
+    <ContentPage.BindingContext>
+        <vm:SolarViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20">
+
+            <Label Text="Clima Solar" FontSize="28" HorizontalOptions="Center" />
+
+			<Label Text="Índice Kp" FontSize="20" />
+
+			<CollectionView ItemsSource="{Binding KpCards}"
+							ItemsLayout="VerticalGrid, 3"
+							Margin="10">
+
+				<CollectionView.ItemTemplate>
+					<DataTemplate>
+						<Frame CornerRadius="12"
+							   Padding="12"
+							   Margin="6"
+							   HasShadow="True"
+							   BackgroundColor="{Binding Color}">
+
+							<VerticalStackLayout HorizontalOptions="Center">
+
+								<Label Text="{Binding Value}"
+									   FontSize="28"
+									   FontAttributes="Bold"
+									   TextColor="White"
+									   HorizontalOptions="Center" />
+
+								<Label Text="{Binding Description}"
+									   FontSize="12"
+									   TextColor="White"
+									   HorizontalOptions="Center" />
+
+							</VerticalStackLayout>
+
+						</Frame>
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
+
+			</CollectionView>
+
+
+			<Label Text="Alertas ESA" FontSize="20" Margin="0,20,0,0" />
+            <CollectionView ItemsSource="{Binding Alerts}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding Message}" FontSize="16" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

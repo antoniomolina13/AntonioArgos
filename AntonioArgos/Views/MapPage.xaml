@@ -1,0 +1,40 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:AntonioArgos.ViewModels"
+    xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+    x:Class="AntonioArgos.Views.MapPage">
+
+	<ContentPage.BindingContext>
+		<vm:MapViewModel />
+	</ContentPage.BindingContext>
+
+	<Grid>
+
+		<WebView x:Name="MapaWeb"
+				 HorizontalOptions="Fill"
+				 VerticalOptions="Fill" />
+
+		<VerticalStackLayout Padding="20"
+							 BackgroundColor="#80000000"
+							 VerticalOptions="Start">
+
+			<Label Text="ISS en Tiempo Real" FontSize="28" HorizontalOptions="Center" TextColor="White" />
+
+			<Label Text="Latitud:" TextColor="White" />
+			<Label Text="{Binding Iss.Latitude}" TextColor="White" />
+
+			<Label Text="Longitud:" TextColor="White" />
+			<Label Text="{Binding Iss.Longitude}" TextColor="White" />
+
+			<Label Text="Altitud (km):" TextColor="White" />
+			<Label Text="{Binding Iss.AltitudeKm}" TextColor="White" />
+
+			<Label Text="Velocidad (km/h):" TextColor="White" />
+			<Label Text="{Binding Iss.VelocityKmh}" TextColor="White" />
+
+		</VerticalStackLayout>
+
+	</Grid>
+
+</ContentPage>

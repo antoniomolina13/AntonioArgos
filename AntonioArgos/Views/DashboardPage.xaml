@@ -1,0 +1,62 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:AntonioArgos.ViewModels"
+    x:Class="AntonioArgos.Views.DashboardPage">
+
+    <ContentPage.BindingContext>
+        <vm:DashboardViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="25">
+
+            <Label Text="Dashboard Solar"
+                   FontSize="28"
+                   HorizontalOptions="Center" />
+
+            <!-- Índice Kp -->
+            <Frame BorderColor="Green" Padding="10">
+                <VerticalStackLayout>
+                    <Label Text="Índice Kp (NOAA)" FontSize="20" />
+                    <CollectionView ItemsSource="{Binding Kp}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Label Text="{Binding KpIndex}" FontSize="18" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Asteroides -->
+            <Frame BorderColor="Blue" Padding="10">
+                <VerticalStackLayout>
+                    <Label Text="Asteroides Cercanos (NASA)" FontSize="20" />
+                    <CollectionView ItemsSource="{Binding Asteroids}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Label Text="{Binding Name}" FontSize="18" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Alertas ESA -->
+            <Frame BorderColor="Orange" Padding="10">
+                <VerticalStackLayout>
+                    <Label Text="Alertas Solares (ESA)" FontSize="20" />
+                    <CollectionView ItemsSource="{Binding Alerts}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Label Text="{Binding Message}" FontSize="16" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
